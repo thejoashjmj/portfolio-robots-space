@@ -18,8 +18,16 @@
 
   <div class="intro" id="intro" aria-label="Portfolio introduction">
     <div class="intro-grid" aria-hidden="true"></div>
+    <div class="intro-reticle reticle-one" aria-hidden="true"><i></i><b></b></div>
+    <div class="intro-reticle reticle-two" aria-hidden="true"><i></i><b></b></div>
+    <div class="intro-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="intro-label mono"><span class="status-dot"></span> INITIALIZING SYSTEMS <span>01 / 06</span></div>
-    <button class="intro-skip mono" id="skip-intro" type="button">SKIP INTRO <span aria-hidden="true">↗</span></button>
+    <div class="intro-readouts mono" aria-hidden="true">
+      <span class="intro-readout active"><i></i> CALIBRATING J1 / J2 / J3</span>
+      <span class="intro-readout"><i></i> LOCK ENGAGED</span>
+      <span class="intro-readout"><i></i> ONLINE</span>
+    </div>
+    <button class="intro-skip mono" id="skip-intro" type="button">SKIP INTRO <span>[ESC]</span></button>
     <svg class="intro-arm" viewBox="0 0 760 460" role="img" aria-label="A robotic arm placing the initials JMJ">
       <defs>
         <linearGradient id="arm-metal" x1="0" x2="1" y1="0" y2="1">
@@ -36,22 +44,48 @@
           <feGaussianBlur stdDeviation="7" result="blur"/>
           <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
         </filter>
+        <linearGradient id="piston-metal" x1="0" x2="1">
+          <stop stop-color="#292432"/>
+          <stop offset=".5" stop-color="#d5cfdf"/>
+          <stop offset="1" stop-color="#4a4355"/>
+        </linearGradient>
       </defs>
       <g class="arm-swing">
         <path d="M470 6v69" stroke="url(#arm-metal)" stroke-width="29" stroke-linecap="round"/>
         <path d="M470 5v50" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>
+        <path d="M458 18v41m24-41v41" stroke="#2a2531" stroke-width="2"/>
         <circle cx="470" cy="82" r="31" fill="#17131f" stroke="url(#arm-metal)" stroke-width="8"/>
         <circle cx="470" cy="82" r="9" fill="#a855f7" filter="url(#joint-glow)"/>
+        <g class="intro-gear gear-j1" fill="none" stroke="#a9a2b3" stroke-width="2">
+          <circle cx="470" cy="82" r="19" stroke-dasharray="2 5"/>
+          <circle cx="470" cy="82" r="14" stroke-opacity=".48"/>
+        </g>
         <g class="arm-link">
           <path d="M470 82 386 198" stroke="url(#arm-metal)" stroke-width="30" stroke-linecap="round"/>
           <path d="m460 96-70 96" stroke="#fff" stroke-opacity=".2" stroke-width="2"/>
+          <path d="m447 106-39 55m-12 17-11 15" fill="none" stroke="#211d28" stroke-width="7" stroke-linecap="round"/>
+          <path d="m444 108-39 55m-12 17-11 15" fill="none" stroke="url(#piston-metal)" stroke-width="3" stroke-linecap="round"/>
+          <path d="m423 128 8-11m-18 25 8-11m-18 25 8-11" stroke="#f1edf5" stroke-opacity=".5" stroke-width="1"/>
           <circle cx="386" cy="198" r="25" fill="#17131f" stroke="url(#arm-metal)" stroke-width="7"/>
           <circle cx="386" cy="198" r="8" fill="#a855f7" filter="url(#joint-glow)"/>
+          <g class="intro-gear gear-j2" fill="none" stroke="#a9a2b3" stroke-width="2">
+            <circle cx="386" cy="198" r="17" stroke-dasharray="2 5"/>
+            <circle cx="386" cy="198" r="11" stroke-opacity=".55"/>
+          </g>
           <g class="arm-wrist">
             <path d="m386 198-50 67" stroke="url(#arm-metal)" stroke-width="23" stroke-linecap="round"/>
+            <path d="m377 210-32 43" fill="none" stroke="#282330" stroke-width="8" stroke-linecap="round"/>
+            <path d="m377 210-32 43" fill="none" stroke="url(#piston-metal)" stroke-width="3" stroke-linecap="round"/>
             <circle cx="336" cy="265" r="17" fill="#24202d" stroke="#8c859b" stroke-width="5"/>
             <circle cx="336" cy="265" r="5" fill="#c084fc" filter="url(#joint-glow)"/>
-            <path d="m336 265-18 25m18-25 16 24" fill="none" stroke="#c9c4d2" stroke-width="7" stroke-linecap="round"/>
+            <g class="intro-gear gear-j3" fill="none" stroke="#aaa3b4" stroke-width="1.5">
+              <circle cx="336" cy="265" r="11" stroke-dasharray="2 4"/>
+            </g>
+            <g class="intro-gripper">
+              <path class="claw-upper" d="m336 265-18 25 7 11 15-14" fill="none" stroke="#d7d1df" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path class="claw-lower" d="m332 265 16 24-7 11-13-13" fill="none" stroke="#d7d1df" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="336" cy="265" r="3" fill="#c084fc"/>
+            </g>
             <g class="intro-payload">
               <rect x="248" y="306" width="176" height="70" rx="4" fill="#120f19" stroke="#a855f7" stroke-opacity=".74"/>
               <path d="M259 316h154" stroke="#fff" stroke-opacity=".12"/>
@@ -62,7 +96,10 @@
         </g>
       </g>
     </svg>
+    <div class="intro-lock-flash" aria-hidden="true"></div>
     <div class="intro-impact" aria-hidden="true"></div>
+    <div class="intro-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="intro-name-reveal" aria-hidden="true">JOASH MATHEW JIJU</div>
     <div class="intro-caption mono" aria-hidden="true">PRECISION IN MOTION <span>·</span> JMJ</div>
   </div>
 
@@ -159,63 +196,288 @@
 
     <section class="section work-section" id="work" data-section="03">
       <div class="section-heading">
-        <div class="section-kicker mono"><span>03</span> <span class="kicker-line"></span> SELECTED WORK</div>
-        <p class="section-aside">Experiments and engineering<br>made tangible.</p>
+        <div>
+          <div class="section-kicker mono"><span>03</span> <span class="kicker-line"></span> SELECTED WORK</div>
+          <h2 class="ledger-heading">Engineering <span>ledger</span></h2>
+        </div>
+        <p class="section-aside">Open folios from the lab.<br>Choose a tab or turn a page.</p>
       </div>
       <div class="work-toolbar">
-        <p class="mono">PROJECT ARCHIVE <span>—</span> 2025 / 26</p>
-        <div class="filter-group" role="group" aria-label="Filter projects">
-          <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">ALL <span>06</span></button>
-          <button class="filter-button" type="button" data-filter="robotics" aria-pressed="false">ROBOTICS</button>
-          <button class="filter-button" type="button" data-filter="embedded" aria-pressed="false">EMBEDDED</button>
-          <button class="filter-button" type="button" data-filter="ml-web" aria-pressed="false">ML / WEB</button>
+        <p class="mono">MECHANICAL LOGBOOK <span>—</span> 2025 / 26</p>
+        <div class="filter-group" id="ledger-filters" role="group" aria-label="Filter project index">
+          <button class="filter-button active" type="button" data-ledger-filter="all" aria-pressed="true">ALL <span>06</span></button>
+          <button class="filter-button" type="button" data-ledger-filter="robotics" aria-pressed="false">ROBOTICS</button>
+          <button class="filter-button" type="button" data-ledger-filter="embedded" aria-pressed="false">EMBEDDED</button>
+          <button class="filter-button" type="button" data-ledger-filter="ml-web" aria-pressed="false">ML / WEB</button>
         </div>
       </div>
-      <div class="project-grid" id="project-grid">
-        <article class="project-card" data-category="robotics">
-          <button class="project-toggle" type="button" aria-expanded="false">
-            <span class="project-visual rover-visual" aria-hidden="true"><span class="visual-label mono">MOBILITY / 03-DOF</span><span class="rover-body"></span><span class="rover-wheel wheel-a"></span><span class="rover-wheel wheel-b"></span><span class="rover-arm"></span><span class="rover-claw"></span><span class="visual-coordinate mono">01</span></span>
-            <span class="project-info"><span class="project-meta mono"><span>ROBOTICS</span><span>2026</span></span><span class="project-title">3-DOF Robotic Arm<br>Mobile Rover</span><span class="project-action mono">VIEW SPEC PLATE <i>↗</i></span></span>
-          </button>
-          <div class="project-details"><div class="detail-rule"></div><p>Led an 8-member team building a mobile rover with a 3-DOF pick-and-place robotic arm for the IIT Bombay Techfest zonal robotics competition.</p><div class="detail-tags mono"><span>TEAM OF 8</span><span>ROVER</span><span>PICK &amp; PLACE</span></div></div>
-        </article>
-        <article class="project-card" data-category="robotics embedded">
-          <button class="project-toggle" type="button" aria-expanded="false">
-            <span class="project-visual suspension-visual" aria-hidden="true"><span class="visual-label mono">TERRAIN / CLASSIFIER</span><span class="terrain-line"></span><span class="suspension-chassis"></span><span class="suspension-spring spring-a"></span><span class="suspension-spring spring-b"></span><span class="suspension-wheel"></span><span class="visual-coordinate mono">02</span></span>
-            <span class="project-info"><span class="project-meta mono"><span>ROBOTICS / EMBEDDED</span><span>2026</span></span><span class="project-title">Terrain-Adaptive<br>Active Suspension Rover</span><span class="project-action mono">VIEW SPEC PLATE <i>↗</i></span></span>
-          </button>
-          <div class="project-details"><div class="detail-rule"></div><p>ESP32 + MPU6050 IMU terrain classifier (smooth, rough, rocky; 86% accuracy across 200 samples) paired with active servo-adjusted suspension mechanics and live telemetry testing.</p><div class="detail-tags mono"><span>ESP32</span><span>MPU6050</span><span>86% / 200 SAMPLES</span></div></div>
-        </article>
-        <article class="project-card" data-category="robotics embedded">
-          <button class="project-toggle" type="button" aria-expanded="false">
-            <span class="project-visual leveling-visual" aria-hidden="true"><span class="visual-label mono">STABILIZATION / 01-DOF</span><span class="level-line"></span><span class="level-platform"></span><span class="level-support"></span><span class="level-base"></span><span class="level-angle mono">θ</span><span class="visual-coordinate mono">03</span></span>
-            <span class="project-info"><span class="project-meta mono"><span>ROBOTICS / EMBEDDED</span><span>2026</span></span><span class="project-title">1-DOF Self-Leveling<br>Servo Platform</span><span class="project-action mono">VIEW SPEC PLATE <i>↗</i></span></span>
-          </button>
-          <div class="project-details"><div class="detail-rule"></div><p>Real-time stabilization platform built with ESP32, MPU6050 IMU, complementary filter, and proportional control loop.</p><div class="detail-tags mono"><span>ESP32</span><span>COMPLEMENTARY FILTER</span><span>PROPORTIONAL CONTROL</span></div></div>
-        </article>
-        <article class="project-card" data-category="ml-web">
-          <button class="project-toggle" type="button" aria-expanded="false">
-            <span class="project-visual ml-visual" aria-hidden="true"><span class="visual-label mono">CHENNAI / MODEL</span><span class="chart-grid"></span><svg class="chart-plot" viewBox="0 0 320 150"><path d="M12 128C48 110 52 116 86 91S130 91 158 66s50 3 70-18 44-4 80-31" fill="none" stroke="#c084fc" stroke-width="2"/><path d="M12 128C48 110 52 116 86 91S130 91 158 66s50 3 70-18 44-4 80-31" fill="none" stroke="#c084fc" stroke-opacity=".16" stroke-width="12"/><circle cx="86" cy="91" r="4" fill="#fff"/><circle cx="158" cy="66" r="4" fill="#fff"/><circle cx="228" cy="48" r="4" fill="#fff"/></svg><span class="visual-coordinate mono">04</span></span>
-            <span class="project-info"><span class="project-meta mono"><span>ML / WEB</span><span>2026</span></span><span class="project-title">Chennai Housing<br>Price ML Predictor</span><span class="project-action mono">VIEW SPEC PLATE <i>↗</i></span></span>
-          </button>
-          <div class="project-details"><div class="detail-rule"></div><p>Linear Regression and Random Forest Regressor models trained on a 600-record Chennai dataset, deployed with an interactive Streamlit interface (team project).</p><div class="detail-tags mono"><span>600 RECORDS</span><span>SCIKIT-LEARN</span><span>STREAMLIT</span></div></div>
-        </article>
-        <article class="project-card" data-category="embedded ml-web">
-          <button class="project-toggle" type="button" aria-expanded="false">
-            <span class="project-visual plotter-visual" aria-hidden="true"><span class="visual-label mono">IR / REFLECTANCE</span><span class="plotter-grid"></span><svg class="plotter-wave" viewBox="0 0 320 130"><path d="M0 85h34l14-42 14 67 18-88 17 75 13-38 15 21h30l14-50 16 58 16-29h34l12-22 16 35h37" fill="none" stroke="#a855f7" stroke-width="2"/></svg><span class="plotter-readout mono">LIVE · CSV</span><span class="visual-coordinate mono">05</span></span>
-            <span class="project-info"><span class="project-meta mono"><span>EMBEDDED / WEB</span><span>2026</span></span><span class="project-title">TCRT5000 IR Reflectance<br>Rig &amp; Web Plotter</span><span class="project-action mono">VIEW SPEC PLATE <i>↗</i></span></span>
-          </button>
-          <div class="project-details"><div class="detail-rule"></div><p>ESP32 infrared reflectance/distance rig with a custom real-time web plotter supporting multi-material CSV exports.</p><div class="detail-tags mono"><span>ESP32</span><span>TCRT5000</span><span>REAL-TIME PLOTTER</span></div></div>
-        </article>
-        <article class="project-card" data-category="embedded">
-          <button class="project-toggle" type="button" aria-expanded="false">
-            <span class="project-visual water-visual" aria-hidden="true"><span class="visual-label mono">WATER / TELEMETRY</span><span class="water-drop"></span><span class="water-wave wave-one"></span><span class="water-wave wave-two"></span><span class="water-display mono"><span>TDS</span><span>pH</span><span>NTU</span></span><span class="visual-coordinate mono">06</span></span>
-            <span class="project-info"><span class="project-meta mono"><span>EMBEDDED</span><span>2025–26</span></span><span class="project-title">ESP32 IoT Water<br>Quality Monitor</span><span class="project-action mono">VIEW SPEC PLATE <i>↗</i></span></span>
-          </button>
-          <div class="project-details"><div class="detail-rule"></div><p>Multi-sensor contamination prediction unit (TDS, turbidity, pH) with LCD readout and battery power management.</p><div class="detail-tags mono"><span>ESP32</span><span>TDS / TURBIDITY / pH</span><span>BATTERY POWER</span></div></div>
-        </article>
+      <div class="ledger-layout">
+        <nav class="ledger-index mono" id="ledger-index" role="tablist" aria-label="Project table of contents">
+          <button class="ledger-bookmark is-active" id="bookmark-1" role="tab" aria-selected="true" aria-controls="folio-1" tabindex="0" data-page-index="0"><span>01</span><b>ARM ROVER</b><i>ARM-01</i></button>
+          <button class="ledger-bookmark" id="bookmark-2" role="tab" aria-selected="false" aria-controls="folio-2" tabindex="-1" data-page-index="1"><span>02</span><b>ACTIVE SUSPENSION</b><i>TERRAIN-02</i></button>
+          <button class="ledger-bookmark" id="bookmark-3" role="tab" aria-selected="false" aria-controls="folio-3" tabindex="-1" data-page-index="2"><span>03</span><b>SELF-LEVELING</b><i>STABILIZE-03</i></button>
+          <button class="ledger-bookmark" id="bookmark-4" role="tab" aria-selected="false" aria-controls="folio-4" tabindex="-1" data-page-index="3"><span>04</span><b>HOUSING ML</b><i>CH-HOUSING-04</i></button>
+          <button class="ledger-bookmark" id="bookmark-5" role="tab" aria-selected="false" aria-controls="folio-5" tabindex="-1" data-page-index="4"><span>05</span><b>IR PLOTTER</b><i>IR-RIG-05</i></button>
+          <button class="ledger-bookmark" id="bookmark-6" role="tab" aria-selected="false" aria-controls="folio-6" tabindex="-1" data-page-index="5"><span>06</span><b>WATER IOT</b><i>WATER-06</i></button>
+        </nav>
+        <div class="ledger-shell">
+          <div class="ledger-binding" aria-hidden="true"></div>
+          <div class="ledger-book" id="ledger-book" aria-live="polite">
+            <article class="ledger-page is-current" id="folio-1" role="tabpanel" aria-labelledby="bookmark-1" data-project-category="robotics">
+              <div class="folio-spread">
+                <div class="folio-left">
+                  <div class="folio-topline mono"><span>MECHANISM STUDY / 01</span><span>FIG. A</span></div>
+                  <figure class="blueprint-sheet">
+                    <svg class="blueprint-svg" viewBox="0 0 720 440" role="img" aria-labelledby="blueprint-title-1">
+                      <title id="blueprint-title-1">Three degree-of-freedom robotic arm and rover kinematics schematic</title>
+                      <g class="bp-grid"><path d="M0 40h720M0 80h720M0 120h720M0 160h720M0 200h720M0 240h720M0 280h720M0 320h720M0 360h720M0 400h720M40 0v440M80 0v440M120 0v440M160 0v440M200 0v440M240 0v440M280 0v440M320 0v440M360 0v440M400 0v440M440 0v440M480 0v440M520 0v440M560 0v440M600 0v440M640 0v440M680 0v440"/></g>
+                      <path class="bp-axis" d="M82 354h530M144 394V52"/>
+                      <path class="bp-envelope" d="M175 340A215 215 0 0 1 524 136"/>
+                      <path class="bp-structure" d="M245 340h150l-18 24H264zM282 340V267l13-10 15 10v73m15-92 83-94m-35 45 77 25m-77-25 22-29"/>
+                      <path class="bp-secondary" d="M252 349h137m-102-11v-56m30-13 77-89m-31 45 64 22"/>
+                      <circle class="bp-joint" cx="295" cy="267" r="22"/><circle class="bp-joint" cx="408" cy="175" r="18"/><circle class="bp-joint" cx="473" cy="198" r="14"/>
+                      <path class="bp-vector" d="M295 267v-55m0 0-5 12m5-12 5 12M408 175l39-43m0 0-12 4m12-4-2 12M473 198l34-12m0 0-11-3m11 3-8 8"/>
+                      <path class="bp-callout" d="M295 289v34h-78m113-62 45-37h69m42-10 31-31h63"/>
+                      <path class="bp-dimension" d="M295 242H408m0-7v14m-113-14v14"/>
+                      <text class="bp-title" x="30" y="31">KINEMATIC ENVELOPE / 03-DOF</text>
+                      <text class="bp-label" x="153" y="117">REACH ENVELOPE</text><text class="bp-label" x="215" y="337">J1 / BASE</text>
+                      <text class="bp-label" x="426" y="139">J2 / ELBOW</text><text class="bp-label" x="516" y="153">J3 / WRIST</text>
+                      <text class="bp-label" x="540" y="189">END EFFECTOR</text><text class="bp-small" x="312" y="235">LINK VECTOR</text>
+                      <text class="bp-dim" x="335" y="232">R</text><text class="bp-small" x="35" y="412">X / BASE FRAME</text>
+                      <text class="bp-small" x="58" y="62">Z ↑</text><text class="bp-small" x="588" y="397">JMJ / MECH</text>
+                      <circle class="bp-node" cx="295" cy="267" r="4"/><circle class="bp-node" cx="408" cy="175" r="4"/><circle class="bp-node" cx="473" cy="198" r="4"/>
+                    </svg>
+                    <span class="blueprint-scan" aria-hidden="true"></span>
+                  </figure>
+                  <div class="folio-caption mono"><span>FIG 01 — KINEMATICS / ARM PATH</span><span>NOT TO SCALE</span></div>
+                </div>
+                <div class="folio-right">
+                  <div class="folio-topline mono"><span>PROJECT / 2026</span><span>001 — 006</span></div>
+                  <p class="folio-kicker mono">MOBILE ROBOTICS / IIT BOMBAY TECHFEST ZONAL</p>
+                  <h3>3-DOF Robotic Arm<br>Mobile Rover</h3>
+                  <p class="folio-description">A mobile rover with a three-axis pick-and-place arm, developed for the IIT Bombay Techfest zonal robotics competition.</p>
+                  <div class="folio-specs"><div><span class="mono">ROLE</span><b>Team lead · 8 members</b></div><div><span class="mono">SYSTEM</span><b>Mobile base / arm</b></div><div><span class="mono">MOTION</span><b>3-DOF pick &amp; place</b></div></div>
+                  <div class="folio-tags mono"><span>ROBOTICS</span><span>MECHANICAL DESIGN</span><span>TEAM BUILD</span></div>
+                  <div class="folio-stamp mono"><span>FIELD<br>ASSEMBLY</span><i>01</i></div>
+                </div>
+              </div>
+            </article>
+            <article class="ledger-page" id="folio-2" role="tabpanel" aria-labelledby="bookmark-2" data-project-category="robotics embedded" hidden>
+              <div class="folio-spread">
+                <div class="folio-left">
+                  <div class="folio-topline mono"><span>SUSPENSION STUDY / 02</span><span>FIG. B</span></div>
+                  <figure class="blueprint-sheet">
+                    <svg class="blueprint-svg" viewBox="0 0 720 440" role="img" aria-labelledby="blueprint-title-2">
+                      <title id="blueprint-title-2">Terrain-adaptive rover chassis, active suspension and six-axis IMU schematic</title>
+                      <g class="bp-grid"><path d="M0 40h720M0 80h720M0 120h720M0 160h720M0 200h720M0 240h720M0 280h720M0 320h720M0 360h720M0 400h720M40 0v440M80 0v440M120 0v440M160 0v440M200 0v440M240 0v440M280 0v440M320 0v440M360 0v440M400 0v440M440 0v440M480 0v440M520 0v440M560 0v440M600 0v440M640 0v440M680 0v440"/></g>
+                      <path class="bp-terrain" d="M49 341l55-18 42 13 40-30 52 25 44-12 51 24 56-21 50 18 42-29 54 28 50-17 73 20"/>
+                      <path class="bp-structure" d="M173 227h372l-15 35H190zM210 262v36m54-36v40m205-40v40m54-40v36"/>
+                      <path class="bp-secondary" d="M188 298h64m213 0h64m-215-36 25 36m88-36-25 36"/>
+                      <path class="bp-spring" d="M229 262v7l-8 5 16 6-16 6 16 6-16 6 8 5m234-41v7l-8 5 16 6-16 6 16 6-16 6 8 5"/>
+                      <circle class="bp-wheel" cx="221" cy="321" r="28"/><circle class="bp-wheel" cx="473" cy="321" r="28"/>
+                      <rect class="bp-chip" x="323" y="191" width="72" height="35" rx="3"/><text class="bp-label" x="337" y="213">MPU6050</text>
+                      <path class="bp-vector" d="M359 187v-40m0 0-5 12m5-12 5 12m-40 42-28-27m0 0 12 3m-12-3 3 12m82-12 28-27m0 0-12 3m12-3-3 12"/>
+                      <path class="bp-servo" d="M397 226h53v20h-37m-16-3 15-15"/>
+                      <path class="bp-signal" d="M395 208h70V165h92"/>
+                      <path class="bp-callout" d="M229 282h-86v-37m244-42 43-34h79m-43 113 45 33h78"/>
+                      <text class="bp-title" x="30" y="31">CHASSIS CROSS-SECTION / ACTIVE LINKAGE</text>
+                      <text class="bp-label" x="102" y="239">TERRAIN / CONTACT</text><text class="bp-label" x="198" y="363">WHEEL TRAVEL</text>
+                      <text class="bp-label" x="447" y="159">SERVO ACTUATION PATH</text><text class="bp-label" x="535" y="205">6-AXIS IMU</text>
+                      <text class="bp-small" x="315" y="247">LIVE TELEMETRY</text><text class="bp-small" x="506" y="282">ACTIVE SUSPENSION</text>
+                      <text class="bp-dim" x="535" y="371">86% / 200 SAMPLES</text><text class="bp-small" x="35" y="412">ESP32 / TERRAIN CLASSIFIER</text>
+                      <circle class="bp-node" cx="359" cy="208" r="5"/><circle class="bp-node" cx="450" cy="246" r="4"/>
+                    </svg>
+                    <span class="blueprint-scan" aria-hidden="true"></span>
+                  </figure>
+                  <div class="folio-caption mono"><span>FIG 02 — IMU / SUSPENSION FEEDBACK</span><span>NOT TO SCALE</span></div>
+                </div>
+                <div class="folio-right">
+                  <div class="folio-topline mono"><span>PROJECT / 2026</span><span>002 — 006</span></div>
+                  <p class="folio-kicker mono">EMBEDDED SENSING / ADAPTIVE MECHANICS</p>
+                  <h3>Terrain-Adaptive<br>Active Suspension Rover</h3>
+                  <p class="folio-description">An ESP32 and MPU6050 classify smooth, rough, and rocky terrain; servo-adjusted suspension responds with live telemetry testing.</p>
+                  <div class="folio-metric"><strong>86<span>%</span></strong><div><span class="mono">CLASSIFIER ACCURACY</span><b>Across 200 samples</b></div></div>
+                  <div class="folio-specs"><div><span class="mono">SENSOR</span><b>MPU6050 / 6-axis IMU</b></div><div><span class="mono">CONTROL</span><b>Servo-adjusted linkage</b></div><div><span class="mono">CLASSES</span><b>Smooth · Rough · Rocky</b></div></div>
+                  <div class="folio-tags mono"><span>ESP32</span><span>IMU</span><span>TELEMETRY</span></div>
+                  <div class="folio-stamp mono"><span>TERRAIN<br>RESPONSE</span><i>02</i></div>
+                </div>
+              </div>
+            </article>
+            <article class="ledger-page" id="folio-3" role="tabpanel" aria-labelledby="bookmark-3" data-project-category="robotics embedded" hidden>
+              <div class="folio-spread">
+                <div class="folio-left">
+                  <div class="folio-topline mono"><span>CONTROL STUDY / 03</span><span>FIG. C</span></div>
+                  <figure class="blueprint-sheet">
+                    <svg class="blueprint-svg" viewBox="0 0 720 440" role="img" aria-labelledby="blueprint-title-3">
+                      <title id="blueprint-title-3">Self-leveling servo platform with tilt axis and complementary-filter control loop</title>
+                      <g class="bp-grid"><path d="M0 40h720M0 80h720M0 120h720M0 160h720M0 200h720M0 240h720M0 280h720M0 320h720M0 360h720M0 400h720M40 0v440M80 0v440M120 0v440M160 0v440M200 0v440M240 0v440M280 0v440M320 0v440M360 0v440M400 0v440M440 0v440M480 0v440M520 0v440M560 0v440M600 0v440M640 0v440M680 0v440"/></g>
+                      <path class="bp-axis" d="M68 231h290m-145-142v240"/>
+                      <path class="bp-structure" d="M126 248l207-40 8 22-210 42zM226 267l-14 74m15-74 26 74M172 346h116"/>
+                      <circle class="bp-joint" cx="230" cy="268" r="13"/><path class="bp-dimension" d="M129 205l206-39m-6-8 5 14m-211 29 5 14"/>
+                      <path class="bp-signal" d="M352 204h40v-96h68m-108 96v98h68"/>
+                      <rect class="bp-box" x="460" y="76" width="186" height="62" rx="4"/><rect class="bp-box" x="460" y="170" width="186" height="62" rx="4"/><rect class="bp-box" x="460" y="264" width="186" height="62" rx="4"/>
+                      <text class="bp-label" x="483" y="101">MPU6050 / IMU</text><text class="bp-small" x="483" y="121">ANGLE OBSERVATION</text>
+                      <text class="bp-label" x="483" y="195">COMPLEMENTARY FILTER</text><text class="bp-small" x="483" y="215">FUSED ANGLE ESTIMATE</text>
+                      <text class="bp-label" x="483" y="289">P CONTROL / SERVO</text><text class="bp-small" x="483" y="309">ANGLE ERROR CORRECTION</text>
+                      <path class="bp-vector" d="M552 139v26m-5-7 5 7 5-7m0 67v26m-5-7 5 7 5-7m0 67v18H421v-204h31"/>
+                      <path class="bp-callout" d="M123 250H80v-67m143 91-50 58H101"/>
+                      <text class="bp-title" x="30" y="31">ONE-AXIS STABILIZATION / FEEDBACK LOOP</text>
+                      <text class="bp-label" x="102" y="178">PLATFORM TILT AXIS</text><text class="bp-small" x="80" y="371">SERVO-ADJUSTED SUPPORT</text>
+                      <text class="bp-dim" x="147" y="195">θ / ANGLE</text><text class="bp-small" x="345" y="392">SETPOINT → ERROR → RESPONSE</text>
+                      <path class="bp-wave" d="M78 120h15l8-21 10 43 12-29 9 7h20"/>
+                      <circle class="bp-node" cx="230" cy="268" r="4"/><circle class="bp-node" cx="421" cy="204" r="4"/>
+                    </svg>
+                    <span class="blueprint-scan" aria-hidden="true"></span>
+                  </figure>
+                  <div class="folio-caption mono"><span>FIG 03 — COMPLEMENTARY FILTER / P LOOP</span><span>NOT TO SCALE</span></div>
+                </div>
+                <div class="folio-right">
+                  <div class="folio-topline mono"><span>PROJECT / 2026</span><span>003 — 006</span></div>
+                  <p class="folio-kicker mono">INERTIAL SENSING / CLOSED-LOOP CONTROL</p>
+                  <h3>1-DOF Self-Leveling<br>Servo Platform</h3>
+                  <p class="folio-description">A real-time stabilization platform using an ESP32, MPU6050, complementary filter, and proportional control loop.</p>
+                  <div class="folio-specs"><div><span class="mono">DEGREE OF FREEDOM</span><b>1 / tilt axis</b></div><div><span class="mono">ESTIMATION</span><b>Complementary filter</b></div><div><span class="mono">ACTUATION</span><b>Proportional control</b></div></div>
+                  <div class="control-readout mono"><span>ANGLE ERROR <b>θe</b></span><span class="readout-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>SETPOINT <b>LEVEL</b></span></div>
+                  <div class="folio-tags mono"><span>ESP32</span><span>MPU6050</span><span>REAL-TIME</span></div>
+                  <div class="folio-stamp mono"><span>STABILITY<br>LOOP</span><i>03</i></div>
+                </div>
+              </div>
+            </article>
+            <article class="ledger-page" id="folio-4" role="tabpanel" aria-labelledby="bookmark-4" data-project-category="ml-web" hidden>
+              <div class="folio-spread">
+                <div class="folio-left">
+                  <div class="folio-topline mono"><span>MODEL STUDY / 04</span><span>FIG. D</span></div>
+                  <figure class="blueprint-sheet">
+                    <svg class="blueprint-svg" viewBox="0 0 720 440" role="img" aria-labelledby="blueprint-title-4">
+                      <title id="blueprint-title-4">Housing price dataset pipeline, random forest branch graph and regression visualization</title>
+                      <g class="bp-grid"><path d="M0 40h720M0 80h720M0 120h720M0 160h720M0 200h720M0 240h720M0 280h720M0 320h720M0 360h720M0 400h720M40 0v440M80 0v440M120 0v440M160 0v440M200 0v440M240 0v440M280 0v440M320 0v440M360 0v440M400 0v440M440 0v440M480 0v440M520 0v440M560 0v440M600 0v440M640 0v440M680 0v440"/></g>
+                      <rect class="bp-box" x="34" y="85" width="118" height="55" rx="3"/><rect class="bp-box" x="194" y="85" width="118" height="55" rx="3"/><rect class="bp-box" x="354" y="85" width="118" height="55" rx="3"/><rect class="bp-box" x="514" y="85" width="152" height="55" rx="3"/>
+                      <text class="bp-label" x="57" y="109">600 RECORDS</text><text class="bp-small" x="57" y="126">CHENNAI DATA</text>
+                      <text class="bp-label" x="218" y="109">PREPARE</text><text class="bp-small" x="218" y="126">DATA PIPELINE</text>
+                      <text class="bp-label" x="379" y="109">REGRESSION</text><text class="bp-small" x="379" y="126">LR / RF MODELS</text>
+                      <text class="bp-label" x="535" y="109">STREAMLIT UI</text><text class="bp-small" x="535" y="126">INTERACTIVE OUTPUT</text>
+                      <path class="bp-signal" d="M152 112h39m-6-5 6 5-6 5m121 0h39m-6-5 6 5-6 5m121 0h39m-6-5 6 5-6 5"/>
+                      <path class="bp-secondary" d="M120 217v25m-5-7 5 7 5-7m0-25 72 45m0 0-10-1m10 1-4-9m0 9 68-45m0 0-10 1m10-1-4 9"/>
+                      <circle class="bp-joint" cx="120" cy="278" r="15"/><circle class="bp-joint" cx="192" cy="278" r="12"/><circle class="bp-joint" cx="260" cy="278" r="12"/>
+                      <path class="bp-secondary" d="M192 290v34m-25 0h50m43-34v34m-25 0h50m-43-46h43m-43 0 62-34"/>
+                      <circle class="bp-node" cx="192" cy="278" r="4"/><circle class="bp-node" cx="260" cy="278" r="4"/>
+                      <path class="bp-axis" d="M340 344h300m-300 0V188"/>
+                      <path class="bp-wave" d="M352 323c45-8 62-30 101-48s61-11 94-38 56-22 82-41"/>
+                      <path class="bp-dimension" d="M365 378v-18m47 18v-32m47 32v-45m47 45v-54m47 54v-72"/>
+                      <text class="bp-title" x="30" y="31">TRAIN / COMPARE / DEPLOY</text>
+                      <text class="bp-label" x="341" y="176">HOUSING REGRESSION / ILLUSTRATIVE</text>
+                      <text class="bp-small" x="349" y="397">FEATURE IMPORTANCE / MODEL OUTPUT</text>
+                      <text class="bp-small" x="98" y="368">RANDOM FOREST NODE BRANCHES</text>
+                      <text class="bp-dim" x="188" y="251">TREE NODE</text><text class="bp-small" x="529" y="365">RELATIVE</text>
+                    </svg>
+                    <span class="blueprint-scan" aria-hidden="true"></span>
+                  </figure>
+                  <div class="folio-caption mono"><span>FIG 04 — DATA PIPELINE / MODEL OUTPUT</span><span>ILLUSTRATIVE</span></div>
+                </div>
+                <div class="folio-right">
+                  <div class="folio-topline mono"><span>PROJECT / 2026</span><span>004 — 006</span></div>
+                  <p class="folio-kicker mono">APPLIED MACHINE LEARNING / CHENNAI</p>
+                  <h3>Chennai Housing<br>Price ML Predictor</h3>
+                  <p class="folio-description">A team project comparing Linear Regression and Random Forest Regressor models trained on a 600-record Chennai dataset.</p>
+                  <div class="folio-specs"><div><span class="mono">DATASET</span><b>600 Chennai records</b></div><div><span class="mono">MODELS</span><b>Linear Regression · Random Forest</b></div><div><span class="mono">INTERFACE</span><b>Interactive Streamlit</b></div></div>
+                  <div class="model-bars mono" aria-label="Illustrative model feature importance graphic"><span>FEATURE IMPORTANCE / ILLUSTRATIVE</span><i style="--bar-size:76%"></i><i style="--bar-size:59%"></i><i style="--bar-size:42%"></i><i style="--bar-size:28%"></i></div>
+                  <div class="folio-tags mono"><span>SCIKIT-LEARN</span><span>STREAMLIT</span><span>TEAM PROJECT</span></div>
+                  <div class="folio-stamp mono"><span>MODEL<br>COMPARISON</span><i>04</i></div>
+                </div>
+              </div>
+            </article>
+            <article class="ledger-page" id="folio-5" role="tabpanel" aria-labelledby="bookmark-5" data-project-category="embedded ml-web" hidden>
+              <div class="folio-spread">
+                <div class="folio-left">
+                  <div class="folio-topline mono"><span>OPTICAL STUDY / 05</span><span>FIG. E</span></div>
+                  <figure class="blueprint-sheet">
+                    <svg class="blueprint-svg" viewBox="0 0 720 440" role="img" aria-labelledby="blueprint-title-5">
+                      <title id="blueprint-title-5">TCRT5000 infrared emitter and receiver reflectance diagram with real-time waveform plot</title>
+                      <g class="bp-grid"><path d="M0 40h720M0 80h720M0 120h720M0 160h720M0 200h720M0 240h720M0 280h720M0 320h720M0 360h720M0 400h720M40 0v440M80 0v440M120 0v440M160 0v440M200 0v440M240 0v440M280 0v440M320 0v440M360 0v440M400 0v440M440 0v440M480 0v440M520 0v440M560 0v440M600 0v440M640 0v440M680 0v440"/></g>
+                      <rect class="bp-box" x="68" y="156" width="168" height="108" rx="4"/><text class="bp-label" x="97" y="179">TCRT5000</text>
+                      <path class="bp-structure" d="M116 215h32l14-20 15 42 13-42 14 20h17m-105 23h106"/>
+                      <circle class="bp-node" cx="162" cy="213" r="10"/><circle class="bp-node" cx="195" cy="213" r="10"/>
+                      <path class="bp-signal" d="M174 205 342 113m-168 108 168-91m0-17 12-5m-12 5 12 5m-12-5-12-5"/>
+                      <path class="bp-secondary" d="M342 113 174 205m168-83L174 215"/>
+                      <path class="bp-dimension" d="M259 165h82m-8-5 8 5-8 5"/>
+                      <rect class="bp-box" x="399" y="72" width="270" height="160" rx="3"/>
+                      <path class="bp-axis" d="M426 204h216m-216 0V96"/>
+                      <path class="bp-wave" d="M431 186h25l12-44 13 65 15-86 14 65 15-22 15 25h28l13-51 14 59 15-31 13 20h18"/>
+                      <text class="bp-label" x="412" y="57">WEB PLOTTER / LIVE TRACE</text><text class="bp-small" x="441" y="220">SAMPLE TIME →</text>
+                      <path class="bp-callout" d="M117 264v48h-44m95-49v47h41m147-196V72h-35m183 160v49h70"/>
+                      <path class="bp-terrain" d="M61 359h598"/>
+                      <rect class="bp-secondary" x="369" y="333" width="182" height="43" rx="2"/>
+                      <text class="bp-label" x="384" y="352">ESP32 / REFLECTANCE DATA</text><text class="bp-small" x="384" y="368">CSV / MULTI-MATERIAL EXPORT</text>
+                      <text class="bp-title" x="30" y="31">INFRARED REFLECTANCE / SIGNAL CHAIN</text>
+                      <text class="bp-label" x="67" y="294">EMITTER → SURFACE</text><text class="bp-label" x="248" y="294">REFLECTED IR</text>
+                      <text class="bp-small" x="109" y="402">EMITTER</text><text class="bp-small" x="179" y="402">RECEIVER</text>
+                      <text class="bp-dim" x="268" y="154">OPTICAL PATH</text><circle class="bp-node" cx="342" cy="113" r="5"/>
+                    </svg>
+                    <span class="blueprint-scan" aria-hidden="true"></span>
+                  </figure>
+                  <div class="folio-caption mono"><span>FIG 05 — OPTICAL PATH / LIVE TRACE</span><span>NOT TO SCALE</span></div>
+                </div>
+                <div class="folio-right">
+                  <div class="folio-topline mono"><span>PROJECT / 2026</span><span>005 — 006</span></div>
+                  <p class="folio-kicker mono">INFRARED SENSING / WEB TELEMETRY</p>
+                  <h3>TCRT5000 IR Reflectance<br>Rig &amp; Web Plotter</h3>
+                  <p class="folio-description">An ESP32 infrared reflectance and distance rig paired with a custom real-time web plotter and multi-material CSV exports.</p>
+                  <div class="folio-specs"><div><span class="mono">SENSOR</span><b>TCRT5000 / IR reflectance</b></div><div><span class="mono">COMPUTE</span><b>ESP32 telemetry</b></div><div><span class="mono">OUTPUT</span><b>Live plot / CSV export</b></div></div>
+                  <div class="signal-console mono"><span>LIVE SIGNAL <b>IR / REFLECTANCE</b></span><svg viewBox="0 0 360 70" role="img" aria-label="Illustrative live reflectance waveform"><path d="M0 41h39l15-22 15 38 20-48 18 43 16-22 16 11h34l14-32 16 39 18-24h42l13-19 18 33h42"/></svg></div>
+                  <div class="folio-tags mono"><span>EMBEDDED</span><span>REAL-TIME WEB</span><span>CSV</span></div>
+                  <div class="folio-stamp mono"><span>OPTICAL<br>TELEMETRY</span><i>05</i></div>
+                </div>
+              </div>
+            </article>
+            <article class="ledger-page" id="folio-6" role="tabpanel" aria-labelledby="bookmark-6" data-project-category="embedded" hidden>
+              <div class="folio-spread">
+                <div class="folio-left">
+                  <div class="folio-topline mono"><span>WATER SYSTEM / 06</span><span>FIG. F</span></div>
+                  <figure class="blueprint-sheet">
+                    <svg class="blueprint-svg" viewBox="0 0 720 440" role="img" aria-labelledby="blueprint-title-6">
+                      <title id="blueprint-title-6">Water-quality monitor sensor chamber, ESP32 connections and LCD battery telemetry schematic</title>
+                      <g class="bp-grid"><path d="M0 40h720M0 80h720M0 120h720M0 160h720M0 200h720M0 240h720M0 280h720M0 320h720M0 360h720M0 400h720M40 0v440M80 0v440M120 0v440M160 0v440M200 0v440M240 0v440M280 0v440M320 0v440M360 0v440M400 0v440M440 0v440M480 0v440M520 0v440M560 0v440M600 0v440M640 0v440M680 0v440"/></g>
+                      <path class="bp-structure" d="M87 116h209v218H87zM99 143h185v168H99z"/>
+                      <path class="bp-liquid" d="M101 219q21-9 42 0t42 0 42 0 42 0v90H101z"/>
+                      <path class="bp-secondary" d="M142 109v62m58-62v47m57-47v62"/>
+                      <rect class="bp-sensor" x="131" y="169" width="22" height="39" rx="3"/><rect class="bp-sensor" x="189" y="157" width="22" height="51" rx="3"/><rect class="bp-sensor" x="247" y="169" width="22" height="39" rx="3"/>
+                      <text class="bp-small" x="124" y="151">TDS</text><text class="bp-small" x="181" y="140">TURBIDITY</text><text class="bp-small" x="253" y="151">pH</text>
+                      <rect class="bp-chip" x="375" y="150" width="125" height="99" rx="4"/><text class="bp-label" x="398" y="193">ESP32</text><text class="bp-small" x="397" y="216">MCU / SENSOR INPUT</text>
+                      <path class="bp-signal" d="M296 188h79m126 0h69V99h44m-44 89v125h44"/>
+                      <rect class="bp-box" x="557" y="69" width="112" height="61" rx="3"/><text class="bp-label" x="581" y="95">LCD</text><text class="bp-small" x="572" y="113">READOUT</text>
+                      <rect class="bp-box" x="557" y="282" width="112" height="61" rx="3"/><text class="bp-label" x="576" y="308">BATTERY</text><text class="bp-small" x="572" y="326">POWER MGMT</text>
+                      <path class="bp-vector" d="M315 99v74m-5-8 5 8 5-8m0 74v83m-5-8 5 8 5-8"/>
+                      <path class="bp-dimension" d="M75 116H61v218h14m-14-109h20"/>
+                      <text class="bp-title" x="30" y="31">SENSOR CHAMBER / SYSTEM BLOCK DIAGRAM</text>
+                      <text class="bp-label" x="92" y="365">WATER SAMPLE CHAMBER</text><text class="bp-label" x="365" y="278">SENSOR BUS</text>
+                      <text class="bp-small" x="414" y="286">MCU / PIN MAP</text><text class="bp-dim" x="94" y="92">MULTI-SENSOR INPUT</text>
+                      <circle class="bp-node" cx="375" cy="188" r="5"/><circle class="bp-node" cx="500" cy="188" r="5"/>
+                    </svg>
+                    <span class="blueprint-scan" aria-hidden="true"></span>
+                  </figure>
+                  <div class="folio-caption mono"><span>FIG 06 — SENSOR CHAMBER / POWER FLOW</span><span>NOT TO SCALE</span></div>
+                </div>
+                <div class="folio-right">
+                  <div class="folio-topline mono"><span>PROJECT / 2025–26</span><span>006 — 006</span></div>
+                  <p class="folio-kicker mono">SENSOR FUSION / PORTABLE MONITORING</p>
+                  <h3>ESP32 IoT Water<br>Quality Monitor</h3>
+                  <p class="folio-description">A multi-sensor contamination prediction unit with an LCD readout and battery power management.</p>
+                  <div class="folio-specs"><div><span class="mono">SENSOR INPUTS</span><b>TDS · Turbidity · pH</b></div><div><span class="mono">CONTROLLER</span><b>ESP32 / sensor bus</b></div><div><span class="mono">INTERFACE</span><b>LCD / battery powered</b></div></div>
+                  <div class="water-telemetry mono"><div><span>TDS</span><b>INPUT</b><i></i></div><div><span>TURBIDITY</span><b>INPUT</b><i></i></div><div><span>pH</span><b>INPUT</b><i></i></div></div>
+                  <div class="folio-tags mono"><span>ESP32</span><span>IOT</span><span>POWER MANAGEMENT</span></div>
+                  <div class="folio-stamp mono"><span>FIELD<br>MONITOR</span><i>06</i></div>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="ledger-controls">
+            <button class="ledger-turn mono" id="previous-page" type="button" aria-label="Previous project page"><span>←</span> PREVIOUS PAGE</button>
+            <div class="ledger-pagination mono"><span id="ledger-current">PAGE 01 OF 06</span><i>·</i><span>SYSTEM: <b id="ledger-system">ARM-01</b></span></div>
+            <button class="ledger-turn mono" id="next-page" type="button" aria-label="Next project page">NEXT PAGE <span>→</span></button>
+          </div>
+        </div>
       </div>
-      <p class="work-footnote mono"><span class="status-dot"></span> SELECT A SPEC PLATE TO EXPAND</p>
+      <p class="work-footnote mono"><span class="status-dot"></span> BOOKMARK A FOLIO · USE ← / → TO TURN · SWIPE ON TOUCH</p>
     </section>
 
     <section class="section experience-section" id="experience" data-section="04">

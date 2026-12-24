@@ -8,10 +8,10 @@ Open `index.html` in a browser, or serve this directory with any static file ser
 
 ## Features
 
-- Deep-space hero with a Three.js starfield and orbital lines.
-- A 3.5-second animated robotic-arm intro with skip and replay controls.
+- Deep-space hero with a Three.js starfield, twinkling clusters, constellation links, meteors, and pointer-parallax dust.
+- A staged mechanical robotic-arm intro with calibration HUD, joint details, drop/lock sequence, name reveal, skip, and replay controls.
 - Responsive navigation, section tracking, scroll progress, and telemetry HUD.
-- Expandable capability domains and project spec plates with category filters.
+- Expandable capability domains and a 3D-flipping, six-project engineering ledger with inline animated blueprint schematics, bookmarks, filters, keyboard controls, and touch swipes.
 - Contact email copy action and a validated message form that opens the visitor's email app.
 - Reduced-motion support and no-build GitHub Pages compatibility.
 
