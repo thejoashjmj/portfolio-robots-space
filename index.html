@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05040a">
+  <meta name="description" content="Joash Mathew Jiju — Mechatronics and Automation student building at the intersection of robotics, embedded systems, and intelligent machines.">
+  <title>Joash Mathew Jiju — Mechatronics &amp; Automation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="intro" id="intro" aria-label="Portfolio introduction">
+    <div class="intro-grid" aria-hidden="true"></div>
+    <div class="intro-label mono"><span class="status-dot"></span> INITIALIZING SYSTEMS <span>01 / 06</span></div>
+    <button class="intro-skip mono" id="skip-intro" type="button">SKIP INTRO <span aria-hidden="true">↗</span></button>
+    <svg class="intro-arm" viewBox="0 0 760 460" role="img" aria-label="A robotic arm placing the initials JMJ">
+      <defs>
+        <linearGradient id="arm-metal" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stop-color="#e4e0ed"/>
+          <stop offset=".46" stop-color="#777283"/>
+          <stop offset="1" stop-color="#302b3a"/>
+        </linearGradient>
+        <linearGradient id="plate-metal" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stop-color="#fff"/>
+          <stop offset=".48" stop-color="#c5bdd7"/>
+          <stop offset="1" stop-color="#8e82a8"/>
+        </linearGradient>
+        <filter id="joint-glow" x="-100%" y="-100%" width="300%" height="300%">
+          <feGaussianBlur stdDeviation="7" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <g class="arm-swing">
+        <path d="M470 6v69" stroke="url(#arm-metal)" stroke-width="29" stroke-linecap="round"/>
+        <path d="M470 5v50" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>
+        <circle cx="470" cy="82" r="31" fill="#17131f" stroke="url(#arm-metal)" stroke-width="8"/>
+        <circle cx="470" cy="82" r="9" fill="#a855f7" filter="url(#joint-glow)"/>
+        <g class="arm-link">
+          <path d="M470 82 386 198" stroke="url(#arm-metal)" stroke-width="30" stroke-linecap="round"/>
+          <path d="m460 96-70 96" stroke="#fff" stroke-opacity=".2" stroke-width="2"/>
+          <circle cx="386" cy="198" r="25" fill="#17131f" stroke="url(#arm-metal)" stroke-width="7"/>
+          <circle cx="386" cy="198" r="8" fill="#a855f7" filter="url(#joint-glow)"/>
+          <g class="arm-wrist">
+            <path d="m386 198-50 67" stroke="url(#arm-metal)" stroke-width="23" stroke-linecap="round"/>
+            <circle cx="336" cy="265" r="17" fill="#24202d" stroke="#8c859b" stroke-width="5"/>
+            <circle cx="336" cy="265" r="5" fill="#c084fc" filter="url(#joint-glow)"/>
+            <path d="m336 265-18 25m18-25 16 24" fill="none" stroke="#c9c4d2" stroke-width="7" stroke-linecap="round"/>
+            <g class="intro-payload">
+              <rect x="248" y="306" width="176" height="70" rx="4" fill="#120f19" stroke="#a855f7" stroke-opacity=".74"/>
+              <path d="M259 316h154" stroke="#fff" stroke-opacity=".12"/>
+              <text x="336" y="357" text-anchor="middle" fill="url(#plate-metal)" font-family="Space Grotesk, sans-serif" font-size="39" font-weight="700" letter-spacing="9">JMJ</text>
+              <path d="M258 367h22m112 0h22" stroke="#a855f7" stroke-opacity=".7"/>
+            </g>
+          </g>
+        </g>
+      </g>
+    </svg>
+    <div class="intro-impact" aria-hidden="true"></div>
+    <div class="intro-caption mono" aria-hidden="true">PRECISION IN MOTION <span>·</span> JMJ</div>
+  </div>
+
+  <header class="site-header">
+    <a class="wordmark" href="#hero" aria-label="Joash Mathew Jiju home"><span>JMJ</span><i></i></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#workflow">Workflow</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#work">Selected work</a>
+      <a href="#experience">Experience</a>
+      <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+    </nav>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false" type="button"><span></span><span></span></button>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="hero" data-section="00">
+      <canvas id="space-canvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="hero-coordinate mono" aria-hidden="true"><span>13° 02' N</span><span>80° 12' E</span></div>
+      <div class="hero-copy">
+        <p class="eyebrow mono"><span class="status-dot"></span> MECHATRONICS &amp; AUTOMATION <span class="eyebrow-divider"></span> VIT CHENNAI</p>
+        <h1>JOASH MATHEW<br><span>JIJU</span><sup>JMJ</sup></h1>
+        <div class="hero-bottom">
+          <p>Building systems that <span>sense</span>, think, and move.<br>Curious by design. Precise by nature.</p>
+          <a class="round-link" href="#workflow" aria-label="Explore the portfolio"><span>↓</span></a>
+        </div>
+      </div>
+      <div class="hero-side-note mono" aria-hidden="true">ROBOTICS <span>/</span> SYSTEMS <span>/</span> AUTONOMY</div>
+      <div class="hero-index mono"><span>00</span> <span>—</span> HERO</div>
+    </section>
+
+    <section class="section workflow-section" id="workflow" data-section="01">
+      <div class="section-heading">
+        <div class="section-kicker mono"><span>01</span> <span class="kicker-line"></span> WORKFLOW</div>
+        <p class="section-aside">An engineering mindset that turns<br>signals into purposeful motion.</p>
+      </div>
+      <div class="workflow-grid">
+        <article class="workflow-step">
+          <div class="step-top mono"><span>01 / INPUT</span><span class="step-mark">⌁</span></div>
+          <div class="workflow-visual sensor-visual" aria-hidden="true"><span class="sensor-ring"></span><span class="sensor-ring"></span><span class="sensor-core"></span><i class="sensor-ray"></i></div>
+          <h3>SENSE</h3>
+          <p>Gather the physical world's signals through sensors, observation, and careful measurement.</p>
+          <div class="step-foot mono"><span>OBSERVE</span><span>→</span></div>
+        </article>
+        <article class="workflow-step">
+          <div class="step-top mono"><span>02 / PROCESS</span><span class="step-mark">⌘</span></div>
+          <div class="workflow-visual compute-visual" aria-hidden="true"><div class="compute-chip"><span>μC</span></div><i></i><i></i><i></i><i></i></div>
+          <h3>COMPUTE</h3>
+          <p>Translate data into decisions with embedded logic, models, and real-time control.</p>
+          <div class="step-foot mono"><span>INTERPRET</span><span>→</span></div>
+        </article>
+        <article class="workflow-step">
+          <div class="step-top mono"><span>03 / OUTPUT</span><span class="step-mark">↗</span></div>
+          <div class="workflow-visual actuate-visual" aria-hidden="true"><span class="actuator-arm"></span><span class="actuator-joint"></span><span class="actuator-base"></span><i></i></div>
+          <h3>ACTUATE</h3>
+          <p>Give computation a physical outcome: a machine that responds, adapts, and moves.</p>
+          <div class="step-foot mono"><span>RESPOND</span><span>↗</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section capabilities-section" id="capabilities" data-section="02">
+      <div class="section-heading">
+        <div class="section-kicker mono"><span>02</span> <span class="kicker-line"></span> CAPABILITIES</div>
+        <p class="section-aside">Tools are only useful when they<br>work together as a system.</p>
+      </div>
+      <div class="capabilities-layout">
+        <div class="capabilities-intro">
+          <p class="display-copy">A toolkit for<br><span>the real world.</span></p>
+          <p class="muted-copy">From CAD assemblies to firmware and team leadership, each domain connects back to building things that work beyond the screen.</p>
+          <div class="capability-stamp mono"><span class="stamp-cross">+</span><span>FIELD<br>READY<br>MINDSET</span></div>
+        </div>
+        <div class="accordion" id="skills-accordion">
+          <details class="skill-domain" open>
+            <summary><span class="domain-number mono">01</span><span class="domain-title">Robotics &amp; Simulation</span><span class="domain-count mono">06 ITEMS</span><span class="accordion-icon" aria-hidden="true"></span></summary>
+            <div class="domain-content"><p>Design, model, and prepare mechanical systems for physical builds.</p><div class="skill-tags"><span>SolidWorks</span><span>Onshape</span><span>Fusion 360</span><span>Elegoo Slicer</span><span>ROS 2 fundamentals</span><span>Rover chassis &amp; actuator design</span></div></div>
+          </details>
+          <details class="skill-domain">
+            <summary><span class="domain-number mono">02</span><span class="domain-title">Embedded Systems &amp; Firmware</span><span class="domain-count mono">07 ITEMS</span><span class="accordion-icon" aria-hidden="true"></span></summary>
+            <div class="domain-content"><p>Bring hardware to life with microcontrollers, sensors, and control logic.</p><div class="skill-tags"><span>ESP32</span><span>STM32 (Mbed OS 6)</span><span>Arduino</span><span>Keil uVision</span><span>Embedded C/C++</span><span>IMU filtering</span><span>L298N motor control</span></div></div>
+          </details>
+          <details class="skill-domain">
+            <summary><span class="domain-number mono">03</span><span class="domain-title">Software, Vision &amp; ML</span><span class="domain-count mono">08 ITEMS</span><span class="accordion-icon" aria-hidden="true"></span></summary>
+            <div class="domain-content"><p>Build the software layer for analysis, interfaces, and intelligent systems.</p><div class="skill-tags"><span>Python</span><span>Java</span><span>OpenCV</span><span>MediaPipe</span><span>MATLAB</span><span>LTspice</span><span>Scikit-learn</span><span>Streamlit</span></div></div>
+          </details>
+          <details class="skill-domain">
+            <summary><span class="domain-number mono">04</span><span class="domain-title">Leadership &amp; Teaching</span><span class="domain-count mono">04 ITEMS</span><span class="accordion-icon" aria-hidden="true"></span></summary>
+            <div class="domain-content"><p>Share knowledge, lead teams, and bring people into the room.</p><div class="skill-tags"><span>Team lead</span><span>Event hosting / MC</span><span>Keyboard Instructor · Seven Notes</span><span>Trinity Grade 4 Piano prep</span></div></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section work-section" id="work" data-section="03">
+      <div class="section-heading">
+        <div class="section-kicker mono"><span>03</span> <span class="kicker-line"></span> SELECTED WORK</div>
+        <p class="section-aside">Experiments and engineering<br>made tangible.</p>
+      </div>
+      <div class="work-toolbar">
+        <p class="mono">PROJECT ARCHIVE <span>—</span> 2025 / 26</p>
+        <div class="filter-group" role="group" aria-label="Filter projects">
+          <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">ALL <span>06</span></button>
+          <button class="filter-button" type="button" data-filter="robotics" aria-pressed="false">ROBOTICS</button>
+          <button class="filter-button" type="button" data-filter="embedded" aria-pressed="false">EMBEDDED</button>
+          <button class="filter-button" type="button" data-filter="ml-web" aria-pressed="false">ML / WEB</button>
+        </div>
+      </div>
+      <div class="project-grid" id="project-grid">
+        <article class="project-card" data-category="robotics">
+          <button class="project-toggle" type="button" aria-expanded="false">
+            <span class="project-visual rover-visual" aria-hidden="true"><span class="visual-label mono">MOBILITY / 03-DOF</span><span class="rover-body"></span><span class="rover-wheel wheel-a"></span><span class="rover-wheel wheel-b"></span><span class="rover-arm"></span><span class="rover-claw"></span><span class="visual-coordinate mono">01</span></span>
+            <span class="project-info"><span class="project-meta mono"><span>ROBOTICS</span><span>2026</span></span><span class="project-title">3-DOF Robotic Arm<br>Mobile Rover</span><span class="project-action mono">VIEW SPEC PLATE <i>↗</i></span></span>
+          </button>
+          <div class="project-details"><div class="detail-rule"></div><p>Led an 8-member team building a mobile rover with a 3-DOF pick-and-place robotic arm for the IIT Bombay Techfest zonal robotics competition.</p><div class="detail-tags mono"><span>TEAM OF 8</span><span>ROVER</span><span>PICK &amp; PLACE</span></div></div>
+        </article>
+        <article class="project-card" data-category="robotics embedded">
+          <button class="project-toggle" type="button" aria-expanded="false">
+            <span class="project-visual suspension-visual" aria-hidden="true"><span class="visual-label mono">TERRAIN / CLASSIFIER</span><span class="terrain-line"></span><span class="suspension-chassis"></span><span class="suspension-spring spring-a"></span><span class="suspension-spring spring-b"></span><span class="suspension-wheel"></span><span class="visual-coordinate mono">02</span></span>
+            <span class="project-info"><span class="project-meta mono"><span>ROBOTICS / EMBEDDED</span><span>2026</span></span><span class="project-title">Terrain-Adaptive<br>Active Suspension Rover</span><span class="project-action mono">VIEW SPEC PLATE <i>↗</i></span></span>
+          </button>
+          <div class="project-details"><div class="detail-rule"></div><p>ESP32 + MPU6050 IMU terrain classifier (smooth, rough, rocky; 86% accuracy across 200 samples) paired with active servo-adjusted suspension mechanics and live telemetry testing.</p><div class="detail-tags mono"><span>ESP32</span><span>MPU6050</span><span>86% / 200 SAMPLES</span></div></div>
+        </article>
+        <article class="project-card" data-category="robotics embedded">
+          <button class="project-toggle" type="button" aria-expanded="false">
+            <span class="project-visual leveling-visual" aria-hidden="true"><span class="visual-label mono">STABILIZATION / 01-DOF</span><span class="level-line"></span><span class="level-platform"></span><span class="level-support"></span><span class="level-base"></span><span class="level-angle mono">θ</span><span class="visual-coordinate mono">03</span></span>
+            <span class="project-info"><span class="project-meta mono"><span>ROBOTICS / EMBEDDED</span><span>2026</span></span><span class="project-title">1-DOF Self-Leveling<br>Servo Platform</span><span class="project-action mono">VIEW SPEC PLATE <i>↗</i></span></span>
+          </button>
+          <div class="project-details"><div class="detail-rule"></div><p>Real-time stabilization platform built with ESP32, MPU6050 IMU, complementary filter, and proportional control loop.</p><div class="detail-tags mono"><span>ESP32</span><span>COMPLEMENTARY FILTER</span><span>PROPORTIONAL CONTROL</span></div></div>
+        </article>
+        <article class="project-card" data-category="ml-web">
+          <button class="project-toggle" type="button" aria-expanded="false">
+            <span class="project-visual ml-visual" aria-hidden="true"><span class="visual-label mono">CHENNAI / MODEL</span><span class="chart-grid"></span><svg class="chart-plot" viewBox="0 0 320 150"><path d="M12 128C48 110 52 116 86 91S130 91 158 66s50 3 70-18 44-4 80-31" fill="none" stroke="#c084fc" stroke-width="2"/><path d="M12 128C48 110 52 116 86 91S130 91 158 66s50 3 70-18 44-4 80-31" fill="none" stroke="#c084fc" stroke-opacity=".16" stroke-width="12"/><circle cx="86" cy="91" r="4" fill="#fff"/><circle cx="158" cy="66" r="4" fill="#fff"/><circle cx="228" cy="48" r="4" fill="#fff"/></svg><span class="visual-coordinate mono">04</span></span>
+            <span class="project-info"><span class="project-meta mono"><span>ML / WEB</span><span>2026</span></span><span class="project-title">Chennai Housing<br>Price ML Predictor</span><span class="project-action mono">VIEW SPEC PLATE <i>↗</i></span></span>
+          </button>
+          <div class="project-details"><div class="detail-rule"></div><p>Linear Regression and Random Forest Regressor models trained on a 600-record Chennai dataset, deployed with an interactive Streamlit interface (team project).</p><div class="detail-tags mono"><span>600 RECORDS</span><span>SCIKIT-LEARN</span><span>STREAMLIT</span></div></div>
+        </article>
+        <article class="project-card" data-category="embedded ml-web">
+          <button class="project-toggle" type="button" aria-expanded="false">
+            <span class="project-visual plotter-visual" aria-hidden="true"><span class="visual-label mono">IR / REFLECTANCE</span><span class="plotter-grid"></span><svg class="plotter-wave" viewBox="0 0 320 130"><path d="M0 85h34l14-42 14 67 18-88 17 75 13-38 15 21h30l14-50 16 58 16-29h34l12-22 16 35h37" fill="none" stroke="#a855f7" stroke-width="2"/></svg><span class="plotter-readout mono">LIVE · CSV</span><span class="visual-coordinate mono">05</span></span>
+            <span class="project-info"><span class="project-meta mono"><span>EMBEDDED / WEB</span><span>2026</span></span><span class="project-title">TCRT5000 IR Reflectance<br>Rig &amp; Web Plotter</span><span class="project-action mono">VIEW SPEC PLATE <i>↗</i></span></span>
+          </button>
+          <div class="project-details"><div class="detail-rule"></div><p>ESP32 infrared reflectance/distance rig with a custom real-time web plotter supporting multi-material CSV exports.</p><div class="detail-tags mono"><span>ESP32</span><span>TCRT5000</span><span>REAL-TIME PLOTTER</span></div></div>
+        </article>
+        <article class="project-card" data-category="embedded">
+          <button class="project-toggle" type="button" aria-expanded="false">
+            <span class="project-visual water-visual" aria-hidden="true"><span class="visual-label mono">WATER / TELEMETRY</span><span class="water-drop"></span><span class="water-wave wave-one"></span><span class="water-wave wave-two"></span><span class="water-display mono"><span>TDS</span><span>pH</span><span>NTU</span></span><span class="visual-coordinate mono">06</span></span>
+            <span class="project-info"><span class="project-meta mono"><span>EMBEDDED</span><span>2025–26</span></span><span class="project-title">ESP32 IoT Water<br>Quality Monitor</span><span class="project-action mono">VIEW SPEC PLATE <i>↗</i></span></span>
+          </button>
+          <div class="project-details"><div class="detail-rule"></div><p>Multi-sensor contamination prediction unit (TDS, turbidity, pH) with LCD readout and battery power management.</p><div class="detail-tags mono"><span>ESP32</span><span>TDS / TURBIDITY / pH</span><span>BATTERY POWER</span></div></div>
+        </article>
+      </div>
+      <p class="work-footnote mono"><span class="status-dot"></span> SELECT A SPEC PLATE TO EXPAND</p>
+    </section>
+
+    <section class="section experience-section" id="experience" data-section="04">
+      <div class="section-heading">
+        <div class="section-kicker mono"><span>04</span> <span class="kicker-line"></span> EXPERIENCE &amp; LEADERSHIP</div>
+        <p class="section-aside">Learning by building teams,<br>communities, and stages.</p>
+      </div>
+      <div class="experience-layout">
+        <div class="timeline">
+          <article class="timeline-entry"><span class="timeline-marker"></span><div class="timeline-date mono">FALL 2025 — PRESENT</div><div class="timeline-copy"><h3>Management Member</h3><p>AUTOVIT <span>·</span> VIT Chennai <span class="timeline-note">Hosted “CAD CHAOS” at TechnoVIT ’26</span></p></div><span class="timeline-index mono">01</span></article>
+          <article class="timeline-entry"><span class="timeline-marker"></span><div class="timeline-date mono">SUMMER 2026 — PRESENT</div><div class="timeline-copy"><h3>Management Member</h3><p>CodeChef VIT Chennai</p></div><span class="timeline-index mono">02</span></article>
+          <article class="timeline-entry"><span class="timeline-marker"></span><div class="timeline-date mono">JUNE 2026 — PRESENT</div><div class="timeline-copy"><h3>Keyboard Instructor</h3><p>Seven Notes <span>·</span> Velachery, Chennai <span class="timeline-note">Teaching 30–45 students</span></p></div><span class="timeline-index mono">03</span></article>
+          <article class="timeline-entry"><span class="timeline-marker"></span><div class="timeline-date mono">FALL 2026 — PRESENT</div><div class="timeline-copy"><h3>Mechanical &amp; Management Member</h3><p>Team MOVIS <span>·</span> VIT Chennai</p></div><span class="timeline-index mono">04</span></article>
+          <article class="timeline-entry"><span class="timeline-marker"></span><div class="timeline-date mono">FALL 2026 — PRESENT</div><div class="timeline-copy"><h3>Management Member</h3><p>ASME VIT Chennai</p></div><span class="timeline-index mono">05</span></article>
+          <article class="timeline-entry"><span class="timeline-marker"></span><div class="timeline-date mono">2026</div><div class="timeline-copy"><h3>Master of Ceremonies</h3><p>Academic award ceremonies &amp; hackathons <span class="timeline-note">Innovation Unbound · AGHRIHUB Hackathon · Blackbox · Pearson Edexcel Principal Network Meet</span></p></div><span class="timeline-index mono">06</span></article>
+        </div>
+        <aside class="achievement-stack" aria-label="Academic highlights">
+          <div class="achievement-card cgpa-card"><span class="achievement-label mono">ACADEMIC RECORD / VIT</span><strong>9.36</strong><span class="achievement-unit">CGPA</span><div class="achievement-bottom mono"><span>MECHATRONICS &amp; AUTOMATION</span><span>01 / 02</span></div></div>
+          <div class="achievement-card rank-card"><span class="achievement-label mono">FIRST YEAR / RANK</span><strong>#05</strong><span class="achievement-unit">IN COHORT</span><div class="achievement-bottom mono"><span>MECHATRONICS &amp; AUTOMATION</span><span>02 / 02</span></div></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about" data-section="05">
+      <div class="section-heading">
+        <div class="section-kicker mono"><span>05</span> <span class="kicker-line"></span> ABOUT &amp; LANGUAGES</div>
+        <p class="section-aside">Grounded in Chennai.<br>Curious about how things work.</p>
+      </div>
+      <div class="about-layout">
+        <div class="about-copy">
+          <p class="about-lead">I’m Joash — a second-year B.Tech student in <span>Mechatronics &amp; Automation</span> at Vellore Institute of Technology, Chennai.</p>
+          <p>My work moves between mechanical design, embedded systems, and software: connecting what a machine senses to what it can do. Outside the lab, I teach keyboard and host events.</p>
+          <div class="about-links">
+            <a href="https://github.com/thejoashjmj" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+            <a href="https://www.linkedin.com/in/joash-mathew-jiju-196818386/" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a>
+            <a href="mailto:thejoashjmj@gmail.com">Email <span>↗</span></a>
+          </div>
+        </div>
+        <div class="about-details">
+          <div class="detail-block"><span class="detail-label mono">EDUCATION</span><div><h3>B.Tech · Mechatronics &amp; Automation</h3><p>Vellore Institute of Technology, Chennai<br>Reg. No. 25BMH1075</p></div></div>
+          <div class="detail-block"><span class="detail-label mono">SCHOOLING</span><div><h3>Horizon International Academy</h3><p>Chennai · Pearson Edexcel IAL A* in Mathematics, Physics (Highest Mark in India), Chemistry, and Information Technology</p></div></div>
+          <div class="detail-block language-block"><span class="detail-label mono">LANGUAGES</span><div class="language-list"><span>English</span><span>Malayalam <i>· native</i></span><span>Tamil</span><span>Hindi</span><span>German <i>· introductory</i></span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" data-section="06">
+      <div class="contact-orbit" aria-hidden="true"><span></span><i></i></div>
+      <div class="contact-heading">
+        <div class="section-kicker mono"><span>06</span> <span class="kicker-line"></span> CONTACT</div>
+        <p class="mono contact-status"><span class="status-dot"></span> OPEN CHANNEL</p>
+      </div>
+      <div class="contact-main">
+        <div>
+          <p class="contact-overline mono">HAVE A PROJECT IN MIND?</p>
+          <h2>Let’s build<br><span>something real.</span></h2>
+        </div>
+        <div class="contact-direct">
+          <p>For collaborations, ideas, or just a good conversation.</p>
+          <button class="email-copy" id="copy-email" type="button" data-email="thejoashjmj@gmail.com"><span>thejoashjmj@gmail.com</span><i aria-hidden="true">▢</i></button>
+          <div class="contact-socials"><a href="https://github.com/thejoashjmj" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a><a href="https://www.linkedin.com/in/joash-mathew-jiju-196818386/" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a></div>
+        </div>
+      </div>
+      <form class="message-form" id="message-form">
+        <div class="form-heading"><span class="mono">TRANSMIT A MESSAGE</span><span class="mono">NO. 06 / 06</span></div>
+        <div class="form-fields">
+          <label><span class="mono">YOUR NAME</span><input name="name" autocomplete="name" placeholder="Name" required maxlength="100"></label>
+          <label><span class="mono">YOUR EMAIL</span><input name="email" type="email" autocomplete="email" placeholder="name@example.com" required maxlength="254"></label>
+          <label class="message-field"><span class="mono">MESSAGE</span><textarea name="message" rows="3" placeholder="What are you building?" required maxlength="2000"></textarea></label>
+          <button class="form-submit" type="submit"><span>SEND MESSAGE</span><i aria-hidden="true">↗</i></button>
+        </div>
+        <p class="form-note mono">THIS FORM OPENS YOUR EMAIL APP TO SEND</p>
+      </form>
+      <footer class="site-footer">
+        <a class="footer-mark" href="#hero">JMJ<span>.</span></a>
+        <p class="mono">DESIGNED IN THE ORBIT OF CURIOSITY</p>
+        <button class="replay-button mono" id="replay-intro" type="button">↺ REPLAY INTRO</button>
+        <a class="back-top mono" href="#hero">BACK TO TOP ↑</a>
+      </footer>
+    </section>
+  </main>
+
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="telemetry mono" id="telemetry">
+    <span class="telemetry-coordinate">Y <b id="scroll-y">0000</b></span>
+    <span class="telemetry-divider"></span>
+    <span class="telemetry-section">SEC <b id="section-count">00 / 06</b></span>
+    <span class="telemetry-divider telemetry-fps-divider"></span>
+    <span class="telemetry-fps">FPS <b id="fps-value">60</b></span>
+    <span class="telemetry-divider telemetry-mode-divider"></span>
+    <button id="mode-toggle" class="mode-toggle" type="button" aria-pressed="false"><span class="mode-indicator"></span><span id="mode-label">AMBIENT</span></button>
+  </div>
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+  <button class="back-to-top mono" id="back-to-top" type="button" aria-label="Back to top">↑</button>
+</body>
+</html>
